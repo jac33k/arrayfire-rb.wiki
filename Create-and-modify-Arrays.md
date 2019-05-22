@@ -238,8 +238,8 @@ afarray
  => #<ArrayFire::Array:0x00007fb810a3cf58>
 ```
 
-### `ArrayFire::Array.constant(seq_dim, dimensions, dtype)`
-Creates an array from a scalar input value.
+### `ArrayFire::Array.range(seq_dim, dimensions, dtype)`
+Creates an array with [0, n] values along the seq_dim which is tiled across other dimensions.
 * `seq_dim ` - is dimesion along which [0, dim[seq_dim] - 1] is generated
 * `dimensions` - array of dimensions (up to 4), ie. `[5, 5]` will create 5x5 matrix
 * `dtype` - type of elements
