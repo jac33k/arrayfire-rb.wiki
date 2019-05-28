@@ -203,3 +203,50 @@ afarray
 
  => #<ArrayFire::Array:0x00007f9617891228>
 ```
+
+### ArrayFire::Array#[](dim0, dim1, dim2, dim3)
+Gets a reference to an element or a set of elements.
+NOTE: introducing `:span` and `:end` symbols. `:span` symbol indicates a sequence from given index to the end of row/column. The `:end` symbol points to the last element of row/column.
+
+```ruby
+2.6.0 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
+this->c_array(seq(0,4), span)
+[5 5 1 1]
+    0.0000     5.0000    10.0000    15.0000    20.0000
+    1.0000     6.0000    11.0000    16.0000    21.0000
+    2.0000     7.0000    12.0000    17.0000    22.0000
+    3.0000     8.0000    13.0000    18.0000    23.0000
+    4.0000     9.0000    14.0000    19.0000    24.0000
+
+ => #<ArrayFire::Array:0x00007faf3e908400>
+2.6.0 :002 > array[0]
+afarray
+[1 1 1 1]
+    0.0000
+ => #<ArrayFire::Array:0x00007faf3e9106f0>
+2.6.0 :003 > array[1, 2]
+afarray
+[1 1 1 1]
+   11.0000
+ => #<ArrayFire::Array:0x00007faf3e918a30>
+2.6.0 :004 > array[0, :span]
+afarray
+[1 5 1 1]
+    0.0000     5.0000    10.0000    15.0000    20.0000
+ => #<ArrayFire::Array:0x00007faf3f1cced8>
+2.6.0 :005 > array[0, :end]
+afarray
+[1 1 1 1]
+   20.0000
+ => #<ArrayFire::Array:0x00007faf3f1d4610>
+2.6.0 :006 > array[:end, :span]
+afarray
+[1 5 1 1]
+    4.0000     9.0000    14.0000    19.0000    24.0000
+ => #<ArrayFire::Array:0x00007faf3f1dc0b8>
+2.6.0 :007 > array[:end, :end]
+afarray
+[1 1 1 1]
+   24.0000
+ => #<ArrayFire::Array:0x00007faf3e933768>
+```
