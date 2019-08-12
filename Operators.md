@@ -1,5 +1,5 @@
 ### ArrayFire::Array#+=(other)
-Adds and assigns scalar or other array to the elements of given array.
+Adds and assigns scalar or another array to the elements of the given array.
 
 ```ruby
 2.6.0 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
@@ -56,12 +56,11 @@ afarray
  => #<ArrayFire::Array:0x00007feef989d678>
 ```
 
-### ArrayFire::Array#-=(other)
-Substracts and assigns scalar or another array from the elements of the given array.
+### ArrayFire::Array#*=(other)
+Substracts and assigns scalar or another array to the elements of the given array.
 
 ```ruby
 2.6.1 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
-Fontconfig warning: ignoring UTF-8: not a valid region tag
  => #<ArrayFire::Array:0x00007f9a861819b0>
 2.6.1 :002 > array.print
 this->c_array
@@ -88,7 +87,6 @@ this->c_array
 ```
 ```ruby
 2.6.1 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
-Fontconfig warning: ignoring UTF-8: not a valid region tag
  => #<ArrayFire::Array:0x00007fee00852b68>
 2.6.1 :002 > array.print
 this->c_array
@@ -122,6 +120,76 @@ this->c_array
   -25.0000   -25.0000   -25.0000   -25.0000   -25.0000
   -25.0000   -25.0000   -25.0000   -25.0000   -25.0000
   -25.0000   -25.0000   -25.0000   -25.0000   -25.0000
+
+ => nil
+```
+
+### ArrayFire::Array#*=(other)
+Multiplies and assigns scalar or another array to the elements of the given array.
+
+```ruby
+2.6.1 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
+ => #<ArrayFire::Array:0x00007fe1e20e7858>
+2.6.1 :002 > array.print
+this->c_array
+[5 5 1 1]
+    0.0000     5.0000    10.0000    15.0000    20.0000
+    1.0000     6.0000    11.0000    16.0000    21.0000
+    2.0000     7.0000    12.0000    17.0000    22.0000
+    3.0000     8.0000    13.0000    18.0000    23.0000
+    4.0000     9.0000    14.0000    19.0000    24.0000
+
+ => nil
+2.6.1 :003 > array *= 2
+ => #<ArrayFire::Array:0x00007fe1e21578b0>
+2.6.1 :004 > array.print
+this->c_array
+[5 5 1 1]
+    0.0000    10.0000    20.0000    30.0000    40.0000
+    2.0000    12.0000    22.0000    32.0000    42.0000
+    4.0000    14.0000    24.0000    34.0000    44.0000
+    6.0000    16.0000    26.0000    36.0000    46.0000
+    8.0000    18.0000    28.0000    38.0000    48.0000
+
+ => nil
+```
+
+```ruby
+2.6.1 :001 > array = ArrayFire::Array.new([5,5], (0..24).to_a, :f32)
+Fontconfig warning: ignoring UTF-8: not a valid region tag
+ => #<ArrayFire::Array:0x00007fb769984e00>
+2.6.1 :002 > array.print
+this->c_array
+[5 5 1 1]
+    0.0000     5.0000    10.0000    15.0000    20.0000
+    1.0000     6.0000    11.0000    16.0000    21.0000
+    2.0000     7.0000    12.0000    17.0000    22.0000
+    3.0000     8.0000    13.0000    18.0000    23.0000
+    4.0000     9.0000    14.0000    19.0000    24.0000
+
+ => nil
+2.6.1 :003 > second_array = ArrayFire::Array.new([5,5], (25..49).to_a, :f32)
+ => #<ArrayFire::Array:0x00007fb76a10fd00>
+2.6.1 :004 > second_array.print
+this->c_array
+[5 5 1 1]
+   25.0000    30.0000    35.0000    40.0000    45.0000
+   26.0000    31.0000    36.0000    41.0000    46.0000
+   27.0000    32.0000    37.0000    42.0000    47.0000
+   28.0000    33.0000    38.0000    43.0000    48.0000
+   29.0000    34.0000    39.0000    44.0000    49.0000
+
+ => nil
+2.6.1 :005 > array *= second_array
+ => #<ArrayFire::Array:0x00007fb76a182698>
+2.6.1 :006 > array.print
+this->c_array
+[5 5 1 1]
+    0.0000   150.0000   350.0000   600.0000   900.0000
+   26.0000   186.0000   396.0000   656.0000   966.0000
+   54.0000   224.0000   444.0000   714.0000  1034.0000
+   84.0000   264.0000   494.0000   774.0000  1104.0000
+  116.0000   306.0000   546.0000   836.0000  1176.0000
 
  => nil
 ```
